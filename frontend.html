@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Secure Exam Access System
+    </title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        body{
+
+            background:#f2f5f9;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            height:100vh;
+        }
+
+        .container{
+
+            width:400px;
+
+            background:white;
+
+            padding:30px;
+
+            border-radius:12px;
+
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1{
+
+            text-align:center;
+
+            margin-bottom:25px;
+
+            color:#1d3557;
+        }
+
+        h2{
+
+            margin-bottom:15px;
+
+            color:#457b9d;
+        }
+
+        input{
+
+            width:100%;
+
+            padding:12px;
+
+            margin-bottom:15px;
+
+            border:1px solid #ccc;
+
+            border-radius:6px;
+
+            outline:none;
+        }
+
+        button{
+
+            width:100%;
+
+            padding:12px;
+
+            border:none;
+
+            background:#1d3557;
+
+            color:white;
+
+            font-size:16px;
+
+            border-radius:6px;
+
+            cursor:pointer;
+        }
+
+        button:hover{
+
+            background:#457b9d;
+        }
+
+        .section{
+
+            margin-top:25px;
+        }
+
+        .result{
+
+            margin-top:15px;
+
+            padding:10px;
+
+            border-radius:6px;
+
+            background:#edf2f7;
+
+            text-align:center;
+
+            font-weight:bold;
+        }
+
+        .exam-box{
+
+            background:#f8f9fa;
+
+            padding:10px;
+
+            margin-bottom:10px;
+
+            border-radius:6px;
+
+            border-left:5px solid #1d3557;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        Secure Exam Access System
+    </h1>
+
+    <!-- LOGIN -->
+
+    <div class="section">
+
+        <h2>
+            Student Login
+        </h2>
+
+        <form action="http://127.0.0.1:5000/login"
+              method="POST">
+
+            <input type="number"
+                   name="student_id"
+                   placeholder="Enter Student ID"
+                   required>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Enter Password"
+                   required>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- AVAILABLE EXAMS -->
+
+    <div class="section">
+
+        <h2>
+            Available Exams
+        </h2>
+
+        <div class="exam-box">
+            Exam ID: 1 <br>
+            Subject: DBMS <br>
+            Time: 10 AM - 12 PM
+        </div>
+
+        <div class="exam-box">
+            Exam ID: 2 <br>
+            Subject: OS <br>
+            Time: 12 PM - 2 PM
+        </div>
+
+        <div class="exam-box">
+            Exam ID: 3 <br>
+            Subject: DS <br>
+            Time: 10 AM - 12 PM
+        </div>
+
+    </div>
+
+    <!-- GENERATE TOKEN -->
+
+    <div class="section">
+
+        <h2>
+            Generate Token
+        </h2>
+
+        <form action="http://127.0.0.1:5000/generate_token"
+              method="POST">
+
+            <input type="number"
+                   name="exam_id"
+                   placeholder="Enter Exam ID"
+                   required>
+
+            <button type="submit">
+                Generate Token
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- VALIDATE TOKEN -->
+
+    <div class="section">
+
+        <h2>
+            Validate Token
+        </h2>
+
+        <form action="http://127.0.0.1:5000/validate_token"
+              method="POST">
+
+            <input type="text"
+                   name="token"
+                   placeholder="Enter Token"
+                   required>
+
+            <button type="submit">
+                Validate Token
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

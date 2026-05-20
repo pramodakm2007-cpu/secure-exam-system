@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Secure Exam Access System
+    </title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+
+            background:linear-gradient(135deg,#0f172a,#1e293b);
+
+            min-height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            padding:30px;
+        }
+
+        .container{
+
+            width:100%;
+            max-width:1100px;
+
+            background:white;
+
+            border-radius:20px;
+
+            overflow:hidden;
+
+            display:flex;
+
+            box-shadow:0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        /* LEFT PANEL */
+
+        .left-panel{
+
+            width:45%;
+
+            background:linear-gradient(135deg,#2563eb,#1d4ed8);
+
+            color:white;
+
+            padding:60px 40px;
+
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+        }
+
+        .left-panel h1{
+
+            font-size:40px;
+
+            margin-bottom:20px;
+
+            line-height:1.3;
+        }
+
+        .left-panel p{
+
+            font-size:16px;
+
+            line-height:1.8;
+
+            opacity:0.95;
+        }
+
+        .features{
+
+            margin-top:30px;
+        }
+
+        .feature{
+
+            margin-bottom:18px;
+
+            display:flex;
+            align-items:center;
+
+            gap:10px;
+        }
+
+        .feature span{
+
+            font-size:22px;
+        }
+
+        /* RIGHT PANEL */
+
+        .right-panel{
+
+            width:55%;
+
+            padding:50px;
+        }
+
+        .title{
+
+            text-align:center;
+
+            margin-bottom:35px;
+        }
+
+        .title h2{
+
+            color:#0f172a;
+
+            font-size:32px;
+
+            margin-bottom:10px;
+        }
+
+        .title p{
+
+            color:#64748b;
+        }
+
+        .card{
+
+            background:#f8fafc;
+
+            padding:25px;
+
+            border-radius:15px;
+
+            margin-bottom:25px;
+
+            border:1px solid #e2e8f0;
+        }
+
+        .card h3{
+
+            color:#1e293b;
+
+            margin-bottom:20px;
+
+            font-size:22px;
+        }
+
+        input{
+
+            width:100%;
+
+            padding:14px;
+
+            margin-bottom:18px;
+
+            border:1px solid #cbd5e1;
+
+            border-radius:10px;
+
+            outline:none;
+
+            font-size:15px;
+
+            transition:0.3s;
+        }
+
+        input:focus{
+
+            border-color:#2563eb;
+
+            box-shadow:0 0 5px rgba(37,99,235,0.4);
+        }
+
+        button{
+
+            width:100%;
+
+            padding:14px;
+
+            border:none;
+
+            border-radius:10px;
+
+            background:#2563eb;
+
+            color:white;
+
+            font-size:16px;
+
+            font-weight:600;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        button:hover{
+
+            background:#1d4ed8;
+
+            transform:translateY(-2px);
+        }
+
+        .exam-list{
+
+            display:grid;
+
+            grid-template-columns:1fr 1fr;
+
+            gap:15px;
+        }
+
+        .exam-box{
+
+            background:white;
+
+            border-radius:12px;
+
+            padding:18px;
+
+            border-left:5px solid #2563eb;
+
+            box-shadow:0 3px 8px rgba(0,0,0,0.05);
+        }
+
+        .exam-box h4{
+
+            color:#0f172a;
+
+            margin-bottom:8px;
+        }
+
+        .exam-box p{
+
+            color:#64748b;
+
+            font-size:14px;
+
+            line-height:1.6;
+        }
+
+        .footer{
+
+            text-align:center;
+
+            margin-top:20px;
+
+            color:#94a3b8;
+
+            font-size:14px;
+        }
+
+        @media(max-width:900px){
+
+            .container{
+
+                flex-direction:column;
+            }
+
+            .left-panel,
+            .right-panel{
+
+                width:100%;
+            }
+
+            .exam-list{
+
+                grid-template-columns:1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="left-panel">
+
+        <h1>
+            Secure Exam Access System
+        </h1>
+
+        <p>
+            A secure and intelligent examination access platform
+            designed to generate and validate one-time exam tokens
+            for students with enhanced security and monitoring.
+        </p>
+
+        <div class="features">
+
+            <div class="feature">
+                <span>🔐</span>
+                <p>Secure Token Authentication</p>
+            </div>
+
+            <div class="feature">
+                <span>⚡</span>
+                <p>Fast Exam Access Validation</p>
+            </div>
+
+            <div class="feature">
+                <span>🛡️</span>
+                <p>Protection Against Token Reuse</p>
+            </div>
+
+            <div class="feature">
+                <span>📊</span>
+                <p>Login Monitoring and Logs</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="right-panel">
+
+        <div class="title">
+
+            <h2>
+                Student Portal
+            </h2>
+
+            <p>
+                Login and manage your exam access securely
+            </p>
+
+        </div>
+
+        <!-- LOGIN -->
+
+        <div class="card">
+
+            <h3>
+                Student Login
+            </h3>
+
+            <form action="/login"
+                  method="POST">
+
+                <input type="number"
+                       name="student_id"
+                       placeholder="Enter Student ID"
+                       required>
+
+                <input type="password"
+                       name="password"
+                       placeholder="Enter Password"
+                       required>
+
+                <button type="submit">
+                    Login
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- EXAMS -->
+
+        <div class="card">
+
+            <h3>
+                Upcoming Exams
+            </h3>
+
+            <div class="exam-list">
+
+                <div class="exam-box">
+
+                    <h4>
+                        DBMS
+                    </h4>
+
+                    <p>
+                        Exam ID: 1 <br>
+                        Time: 10 AM - 12 PM
+                    </p>
+
+                </div>
+
+                <div class="exam-box">
+
+                    <h4>
+                        Operating Systems
+                    </h4>
+
+                    <p>
+                        Exam ID: 2 <br>
+                        Time: 12 PM - 2 PM
+                    </p>
+
+                </div>
+
+                <div class="exam-box">
+
+                    <h4>
+                        Data Structures
+                    </h4>
+
+                    <p>
+                        Exam ID: 3 <br>
+                        Time: 10 AM - 12 PM
+                    </p>
+
+                </div>
+
+                <div class="exam-box">
+
+                    <h4>
+                        Computer Networks
+                    </h4>
+
+                    <p>
+                        Exam ID: 5 <br>
+                        Time: 12 PM - 2 PM
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TOKEN GENERATION -->
+
+        <div class="card">
+
+            <h3>
+                Generate Exam Token
+            </h3>
+
+            <form action="/generate_token"
+                  method="POST">
+
+                <input type="number"
+                       name="exam_id"
+                       placeholder="Enter Exam ID"
+                       required>
+
+                <button type="submit">
+                    Generate Token
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- TOKEN VALIDATION -->
+
+        <div class="card">
+
+            <h3>
+                Validate Token
+            </h3>
+
+            <form action="/validate_token"
+                  method="POST">
+
+                <input type="text"
+                       name="token"
+                       placeholder="Enter Token"
+                       required>
+
+                <button type="submit">
+                    Validate Token
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="footer">
+
+            © 2026 Secure Exam Access System
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
